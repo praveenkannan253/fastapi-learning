@@ -26,3 +26,18 @@ def create_access_token(user_id:str)->str:
         algorithm=ALGORITHM
     )
     return encoded_jwt
+
+def verify_access_token(token:str)-> dict | None:
+    try:
+        payload =jwt.decode(
+            token,
+            settings.JWT_SECRET_KEY,
+            algorithms=[ALGORITHM],
+            options={"require":["sub","exp"]}
+        )
+        if not payload.get("sub"):
+            return None
+        
+        return payload
+    except jwt.InvalidTokenError:
+        return None
