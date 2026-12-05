@@ -2,6 +2,7 @@ from dotenv import load_dotenv
 from app.core.database import Base
 from app.models.user import User
 from app.core.config import settings
+from app.models.conversation import Conversation
 
 
 from logging.config import fileConfig
