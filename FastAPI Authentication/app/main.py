@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from app.core.config import settings
-from app.routers import auth,healthy,users
+from app.routers import auth,healthy,users,conversations
 
 app=FastAPI(
     title=settings.APP_NAME,
@@ -11,6 +11,7 @@ app=FastAPI(
 app.include_router(auth.router)
 app.include_router(healthy.router)
 app.include_router(users.router)
+app.include_router(conversations.router)
 
 @app.get("/")
 def root():
