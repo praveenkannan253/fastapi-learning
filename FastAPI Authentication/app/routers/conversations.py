@@ -27,14 +27,14 @@ def create_conversation(
 
     return new_conversation
 
-@router.post("/",response_model=list[ConversationResponse])
+@router.get("/",response_model=list[ConversationResponse])
 def get_my_conversations(
     db:Session=Depends(get_db),
     current_user:User=Depends(get_current_user)
 ):
     conversations=db.query(Conversation).filter(
         Conversation.user_id==current_user.id
-    ).all
+    ).all()
 
     return conversations
 
@@ -56,7 +56,7 @@ def get_conversations(
         )
     return conversation
 
-@router.delete("/{conversation_id}",status_code=404)
+@router.delete("/{conversation_id}",status_code=204)
 def delete_conversations(
     conversation_id:int,
     db:Session=Depends(get_db),
