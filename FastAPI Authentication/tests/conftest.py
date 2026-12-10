@@ -59,4 +59,28 @@ def client(test_db):
         app.dependency_overrides.clear()
         app.dependency_overrides.update(original_overrides)
 
-    
+@pytest.fixture
+def alice(db_session):
+    user=User(
+        username="alice",
+        email="alice@test.com",
+        hashed_password="test_pashword_hash"
+    )
+    db_session.add(user)
+    db_session.commit()
+    db_session.refresh(user)
+
+    return user
+
+@pytest.fixture
+def bob(db_session):
+    user=User(
+        username="bob",
+        email="bob@test.com",
+        hashed_password="test_pashword_hash"
+    )
+    db_session.add(user)
+    db_session.commit()
+    db_session.refresh(user)
+
+    return user
