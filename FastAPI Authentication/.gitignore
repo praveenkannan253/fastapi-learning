@@ -13,3 +13,29 @@ __pycache__/
 
 # IDE
 .vscode/
+
+
+# Virtual environment
+.venv/
+
+# Environment variables / secrets
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Testing
+.pytest_cache/
+
+# Database files
+*.db
+*.sqlite3
+
+# IDE
+.vscode/
+
+# Generated project tree
+project_structure.txt
