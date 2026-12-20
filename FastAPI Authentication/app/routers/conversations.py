@@ -1,4 +1,4 @@
-from fastapi import APIRouter,Depends,HTTPException
+from fastapi import APIRouter,Depends,HTTPException,Query
 from app.models.conversation import Conversation
 from app.models.user import User
 from app.core.dependencies import get_current_user,get_db
@@ -29,17 +29,19 @@ def create_conversation(
 
 @router.get("/",response_model=list[ConversationResponse])
 def get_my_conversations(
+    skip:int=Query(default=0,ge=0),
+    limit:int=Query(default=10,ge=1,le=100),
     db:Session=Depends(get_db),
     current_user:User=Depends(get_current_user)
 ):
     conversations=db.query(Conversation).filter(
         Conversation.user_id==current_user.id
-    ).all()
+    ).offset(skip).limit(limit).all()
 
     return conversations
 
 @router.get("/{conversation_id}",response_model=ConversationResponse)
-def get_conversations(
+def get_conversation(
     conversation_id:int,
     db:Session=Depends(get_db),
     current_user:User=Depends(get_current_user)
@@ -57,7 +59,7 @@ def get_conversations(
     return conversation
 
 @router.delete("/{conversation_id}",status_code=204)
-def delete_conversations(
+def delete_conversation(
     conversation_id:int,
     db:Session=Depends(get_db),
     current_user:User=Depends(get_current_user)

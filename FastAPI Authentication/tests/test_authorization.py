@@ -110,3 +110,31 @@ def test_user_cannot_delete_others_conversation(
     ).first()
 
     assert bob_convo is not None
+
+
+def test_get_nonexistent_conversation(client, alice):
+    headers = get_auth_headers(alice)
+
+    response = client.get(
+        "/conversations/999999",
+        headers=headers
+    )
+
+    assert response.status_code == 404
+
+
+def test_get_conversation_without_token(client):
+    response = client.get("/conversations/1")
+
+    assert response.status_code == 401
+
+
+def test_delete_nonexistent_conversation(client, alice):
+    headers = get_auth_headers(alice)
+
+    response = client.delete(
+        "/conversations/999999",
+        headers=headers
+    )
+
+    assert response.status_code == 404
